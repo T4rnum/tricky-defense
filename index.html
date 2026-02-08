@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TETRO DEFENSE: HYPER</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Main Menu -->
+    <div id="main-menu" class="screen">
+        <div class="menu-content">
+            <h1 class="glitch-title" data-text="TETRO DEFENSE">TETRO DEFENSE</h1>
+            <p class="subtitle">HYPER EDITION</p>
+            
+            <div class="menu-buttons">
+                <button id="menu-start-btn" class="cyber-btn huge">
+                    <span class="btn-text">ИГРАТЬ</span>
+                    <span class="btn-glitch"></span>
+                </button>
+                <button id="menu-upgrades-btn" class="cyber-btn">
+                    <span class="btn-text">УЛУЧШЕНИЯ</span>
+                </button>
+            </div>
+            
+            <div class="version">v2.0.0 // SYSTEM READY</div>
+        </div>
+        <div class="bg-grid-anim"></div>
+    </div>
+
+    <!-- ESC Menu -->
+    <div id="esc-menu" class="screen hidden" style="background: rgba(0,0,0,0.85); backdrop-filter: blur(15px); z-index: 2000;">
+        <div class="hud-panel center-panel">
+            <h2 class="glitch-title" data-text="ПАУЗА">ПАУЗА</h2>
+            <div class="menu-buttons">
+                <button id="esc-resume-btn" class="cyber-btn huge full-width">ПРОДОЛЖИТЬ</button>
+                <button id="esc-menu-btn" class="cyber-btn full-width secondary">ГЛАВНОЕ МЕНЮ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upgrades Screen -->
+    <div id="upgrades-screen" class="screen hidden">
+        <div class="hud-panel center-panel upgrades-panel">
+            <div class="upgrades-header">
+                <h2>СИСТЕМА УЛУЧШЕНИЙ</h2>
+                <div class="credits-display">КРЕДИТЫ: <span id="meta-credits-display" class="neon-text">0</span></div>
+            </div>
+            
+            <div class="upgrades-scroll-container">
+                <div class="upgrades-grid">
+                    <!-- Damage -->
+                <div class="upgrade-card">
+                    <div class="card-bg-anim"></div>
+                    <div class="card-header">
+                        <div class="card-icon"><span class="material-icons">bolt</span></div>
+                        <div class="card-title">УРОН</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-desc">+10% к урону всех башен</div>
+                        <div class="level-progress-container">
+                            <div class="level-text">LVL <span id="upg-damage-lvl">0</span></div>
+                            <div class="level-bars" id="upg-damage-bars">
+                                <!-- JS Injected Bars -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button id="btn-buy-damage" class="cyber-btn small">
+                            КУПИТЬ (<span id="upg-damage-cost">100</span>)
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Speed -->
+                <div class="upgrade-card">
+                    <div class="card-bg-anim"></div>
+                    <div class="card-header">
+                        <div class="card-icon"><span class="material-icons">shutter_speed</span></div>
+                        <div class="card-title">СКОРОСТЬ</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-desc">+5% к скорострельности</div>
+                        <div class="level-progress-container">
+                            <div class="level-text">LVL <span id="upg-rate-lvl">0</span></div>
+                            <div class="level-bars" id="upg-rate-bars"></div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button id="btn-buy-rate" class="cyber-btn small">
+                            КУПИТЬ (<span id="upg-rate-cost">100</span>)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Range -->
+                <div class="upgrade-card">
+                    <div class="card-bg-anim"></div>
+                    <div class="card-header">
+                        <div class="card-icon"><span class="material-icons">radar</span></div>
+                        <div class="card-title">ДАЛЬНОСТЬ</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-desc">+5% к радиусу обзора</div>
+                        <div class="level-progress-container">
+                            <div class="level-text">LVL <span id="upg-range-lvl">0</span></div>
+                            <div class="level-bars" id="upg-range-bars"></div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button id="btn-buy-range" class="cyber-btn small">
+                            КУПИТЬ (<span id="upg-range-cost">100</span>)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Crit -->
+                <div class="upgrade-card">
+                    <div class="card-bg-anim"></div>
+                    <div class="card-header">
+                        <div class="card-icon"><span class="material-icons">gps_fixed</span></div>
+                        <div class="card-title">КРИТ. ШАНС</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-desc">+2% шанс нанести x2 урон</div>
+                        <div class="level-progress-container">
+                            <div class="level-text">LVL <span id="upg-crit-lvl">0</span></div>
+                            <div class="level-bars" id="upg-crit-bars"></div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button id="btn-buy-crit" class="cyber-btn small">
+                            КУПИТЬ (<span id="upg-crit-cost">100</span>)
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Economy -->
+                <div class="upgrade-card">
+                    <div class="card-bg-anim"></div>
+                    <div class="card-header">
+                        <div class="card-icon"><span class="material-icons">attach_money</span></div>
+                        <div class="card-title">ЭКОНОМИКА</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-desc">+50 к стартовым деньгам</div>
+                        <div class="level-progress-container">
+                            <div class="level-text">LVL <span id="upg-economy-lvl">0</span></div>
+                            <div class="level-bars" id="upg-economy-bars"></div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button id="btn-buy-economy" class="cyber-btn small">
+                            КУПИТЬ (<span id="upg-economy-cost">100</span>)
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Health -->
+                <div class="upgrade-card">
+                    <div class="card-bg-anim"></div>
+                    <div class="card-header">
+                        <div class="card-icon"><span class="material-icons">favorite</span></div>
+                        <div class="card-title">ПРОЧНОСТЬ</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-desc">+10 к жизням базы</div>
+                        <div class="level-progress-container">
+                            <div class="level-text">LVL <span id="upg-health-lvl">0</span></div>
+                            <div class="level-bars" id="upg-health-bars"></div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button id="btn-buy-health" class="cyber-btn small">
+                            КУПИТЬ (<span id="upg-health-cost">100</span>)
+                        </button>
+                    </div>
+                </div>
+            </div> <!-- End of upgrades-grid -->
+            </div> <!-- End of upgrades-scroll-container -->
+            
+            <div class="upgrades-footer">
+                <button id="back-to-menu-btn" class="cyber-btn secondary" style="width: 200px;">НАЗАД</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Setup Screen -->
+    <div id="setup-screen" class="modal hidden">
+        <div class="modal-content" style="max-width: 1200px; width: 95%;">
+            <h1 class="glitch" data-text="TETRO DEFENSE">TETRO DEFENSE</h1>
+            <div class="setup-main-layout">
+                <div class="settings-area">
+                    <div class="settings-grid">
+                        <!-- Column 1 -->
+                        <div class="set-col">
+                            <div class="input-group">
+                                <label>ШИРИНА КАРТЫ: <span id="w-val">30</span></label>
+                                <input type="range" id="map-w" min="20" max="50" value="30">
+                            </div>
+                            <div class="input-group">
+                                <label>ВЫСОТА КАРТЫ: <span id="h-val">20</span></label>
+                                <input type="range" id="map-h" min="15" max="40" value="20">
+                            </div>
+                            <div class="input-group">
+                                <label>СИД ГЕНЕРАЦИИ</label>
+                                <input type="text" id="map-seed" placeholder="Случайный" autocomplete="off">
+                            </div>
+                        </div>
+                        
+                        <!-- Column 2 -->
+                        <div class="set-col">
+                            <div class="input-group">
+                                <label>КОЛИЧЕСТВО ВХОДОВ</label>
+                                <div class="btn-group-selector" id="entrances-selector">
+                                    <button class="selector-btn active" data-value="1">1</button>
+                                    <button class="selector-btn" data-value="2">2</button>
+                                    <button class="selector-btn" data-value="3">3</button>
+                                </div>
+                                <input type="hidden" id="map-entrances" value="1">
+                            </div>
+                            <div class="input-group">
+                                <label>КОЛИЧЕСТВО ВЫХОДОВ</label>
+                                <div class="btn-group-selector" id="exits-selector">
+                                    <button class="selector-btn active" data-value="1">1</button>
+                                    <button class="selector-btn" data-value="2">2</button>
+                                    <button class="selector-btn" data-value="3">3</button>
+                                </div>
+                                <input type="hidden" id="map-exits" value="1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Full Width Settings -->
+                    <div class="input-group">
+                        <label>НАСТРОЙКИ ПУТЕЙ</label>
+                        <div id="path-settings-container" class="path-settings-list">
+                            <!-- Generated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="checkbox-group" style="margin-top: 10px; display: flex; flex-direction: column; gap: 10px;">
+                        <label class="cyber-toggle-wrapper">
+                            <div class="cyber-toggle">
+                                <input type="checkbox" id="map-crossing">
+                                <span class="cyber-slider"></span>
+                            </div>
+                            <span class="cyber-toggle-label">ПЕРЕСЕЧЕНИЯ ДОРОГ</span>
+                        </label>
+                    </div>
+
+                    <div class="action-buttons" style="margin-top: 20px; display: flex; gap: 10px;">
+                        <button id="setup-back-btn" class="cyber-btn secondary" style="flex:1;">НАЗАД</button>
+                        <button id="new-seed-btn" class="cyber-btn" style="flex:1;">НОВЫЙ СИД</button>
+                        <button id="start-game-btn" class="cyber-btn warning" style="flex:1;">ЗАПУСК СИСТЕМЫ</button>
+                    </div>
+                </div>
+
+                <div class="preview-monitor">
+                    <div class="monitor-header">
+                        <span class="monitor-title">ПРЕДПРОСМОТР КАРТЫ</span>
+                        <div class="monitor-status">ONLINE</div>
+                    </div>
+                    <div class="monitor-screen">
+                        <canvas id="map-preview" width="600" height="400"></canvas>
+                        <div id="preview-info"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Encyclopedia Modal -->
+    <div id="encyclopedia-modal" class="modal hidden" style="z-index: 3000;">
+        <div class="encyclopedia-content" style="background: rgba(10, 15, 20, 0.95); border: 1px solid var(--primary); width: 800px; max-width: 90%; max-height: 80vh; display: flex; flex-direction: column; box-shadow: 0 0 30px rgba(0,242,254,0.2);">
+            <div class="encyclopedia-header" style="display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <div class="encyclopedia-tabs" style="display: flex; gap: 10px;">
+                    <button class="tab-btn active" id="tab-towers" data-tab="towers">БАШНИ</button>
+                    <button class="tab-btn" id="tab-enemies" data-tab="enemies">ВРАГИ</button>
+                </div>
+                <button class="close-btn" id="close-encyclopedia" style="background: none; border: none; color: var(--primary); font-size: 24px; cursor: pointer;">×</button>
+            </div>
+            <div class="encyclopedia-body" id="encyclopedia-body" style="padding: 20px; overflow-y: auto; flex: 1;">
+                <!-- Content injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Canvas Wrapper -->
+    <div id="canvas-wrapper">
+        <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <!-- Game Interface (HUD Layer) -->
+    <div id="game-ui" class="game-layer hidden">
+        
+        <!-- Top Bar -->
+        <div class="hud-top">
+            <div class="resource-group lives">
+                <span class="material-icons">favorite</span>
+                <span id="lives">20</span>
+            </div>
+            <div class="resource-group money">
+                <span class="material-icons">attach_money</span>
+                <span id="money">150</span>
+            </div>
+            <div class="resource-group wave">
+                <span>ВОЛНА</span>
+                <span id="wave">1</span>
+                <span style="font-size:0.5em; color:#666;">/10</span>
+            </div>
+            <div class="resource-group enemies">
+                <span class="material-icons">bug_report</span>
+                <span id="enemies-count">0</span>
+            </div>
+            <div class="resource-group" style="margin-left: auto; font-size: 0.8em; opacity: 0.7;">
+                СИД: <span id="current-seed">---</span>
+            </div>
+        </div>
+
+        <!-- Right Side: Zoom Controls & Speed -->
+        <div class="hud-right">
+            <div class="zoom-controls">
+                <div class="speed-controls-panel" style="margin-bottom: 10px;">
+                    <div style="font-size: 0.7em; color: var(--primary); margin-bottom: 3px; text-align: center; text-shadow: 0 0 5px var(--primary);">СКОРОСТЬ: <span id="speed-display-val">x1</span></div>
+                    <div style="display: flex; gap: 4px;">
+                        <button class="hud-btn speed-btn" data-speed="0.25" onclick="setSpeed(0.25)" style="font-size: 0.7em; width: 30px; height: 30px; padding: 0;">0.25</button>
+                        <button class="hud-btn speed-btn" data-speed="0.5" onclick="setSpeed(0.5)" style="font-size: 0.7em; width: 30px; height: 30px; padding: 0;">0.5</button>
+                        <button class="hud-btn speed-btn active" data-speed="1" onclick="setSpeed(1)" style="font-size: 0.7em; width: 30px; height: 30px; padding: 0;">1</button>
+                        <button class="hud-btn speed-btn" data-speed="2" onclick="setSpeed(2)" style="font-size: 0.7em; width: 30px; height: 30px; padding: 0;">2</button>
+                        <button class="hud-btn speed-btn" data-speed="4" onclick="setSpeed(4)" style="font-size: 0.7em; width: 30px; height: 30px; padding: 0;">4</button>
+                    </div>
+                </div>
+                <button class="hud-btn" id="zoom-in" onclick="adjustZoom(0.1)">
+                    <span class="material-icons">add</span>
+                </button>
+                <button class="hud-btn" id="zoom-out" onclick="adjustZoom(-0.1)">
+                    <span class="material-icons">remove</span>
+                </button>
+                <button class="hud-btn" id="encyclopedia-btn" onclick="openEncyclopedia()">
+                    <span class="material-icons">menu_book</span>
+                </button>
+            </div>
+            
+            <button id="start-wave-btn" class="cyber-btn warning">
+                <span class="material-icons">play_arrow</span>
+                НАЧАТЬ ВОЛНУ
+            </button>
+        </div>
+
+        <!-- Bottom Bar: Shop -->
+        <div class="hud-bottom">
+            <div class="shop-container" id="shop">
+                <!-- Injected by JS -->
+            </div>
+        </div>
+
+        <!-- Selection Context (appears when tower selected) -->
+        <div id="selection-info" class="selection-panel hidden">
+            <div class="sel-header">
+                <span class="material-icons">settings_input_antenna</span>
+                <span id="selected-tower-name">БАШНЯ</span>
+            </div>
+            <div id="tower-stats" class="tower-stats-grid">
+                <!-- JS Injected -->
+            </div>
+            <div class="sel-actions">
+                <button id="upgrade-btn" class="hud-btn hidden"><span class="material-icons">arrow_upward</span></button>
+                <button id="sell-btn" class="hud-btn danger">
+                    <span class="material-icons">delete</span>
+                    ПРОДАТЬ
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="game-over-screen" class="screen hidden">
+        <div class="hud-panel center-panel" style="border-color: #ff0055;">
+            <h2 id="game-over-title" style="color: #ff0055;">СИГНАЛ ПОТЕРЯН</h2>
+            <p id="game-over-message">База уничтожена.</p>
+            <button onclick="location.reload()" class="cyber-btn">ПЕРЕЗАГРУЗКА</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
